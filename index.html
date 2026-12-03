@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TILATA ROBOT</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 18px;
+    background: #101722;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    text-align: center;
+    padding: 15px;
+}
+
+header h1 {
+    color: #00d9ff;
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.status {
+    color: #42e69b;
+    font-size: 13px;
+}
+
+.robot {
+    width: 150px;
+    height: 150px;
+    border-radius: 35px;
+    background: linear-gradient(145deg,#193c58,#07121e);
+    border: 2px solid #00cfff;
+    margin: 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 75px;
+    box-shadow: 0 0 25px #008cff55;
+}
+
+.card {
+    background: #202c3c;
+    padding: 18px;
+    border-radius: 17px;
+    margin: 15px 0;
+}
+
+h2 {
+    color: #00d9ff;
+    font-size: 19px;
+}
+
+button, select, input {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+button {
+    background: #00aee8;
+    color: white;
+    font-weight: bold;
+}
+
+button:active {
+    background: #007ca8;
+}
+
+input, select {
+    background: #101c2a;
+    color: white;
+    border: 1px solid #34485c;
+}
+
+#answer {
+    background: #101c2a;
+    padding: 14px;
+    min-height: 55px;
+    border-radius: 10px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+video {
+    width: 100%;
+    border-radius: 12px;
+    background: black;
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    color: #8494a8;
+    padding: 20px;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>TILATA ROBOT</h1>
+    <div class="status">● Система даяр</div>
+</header>
+
+<div class="robot">🤖</div>
+
+<div class="card">
+    <h2>Сүйлөшүү</h2>
+
+    <select id="language">
+        <option value="ky-KG">Кыргызча</option>
+        <option value="ru-RU">Русский</option>
+    </select>
+
+    <div id="answer">
+        Салам! Мен Тилекмин. Сизди угуп турам.
+    </div>
+
+    <input
+        type="text"
+        id="message"
+        placeholder="Бул жерге жазыңыз..."
+    >
+
+    <button onclick="sendMessage()">
+        Жөнөтүү
+    </button>
+
+    <button onclick="listen()">
+        🎤 Үн менен сүйлөө
+    </button>
+
+    <button onclick="speakAnswer()">
+        🔊 Жоопту угуу
+    </button>
+</div>
+
+<div class="card">
+    <h2>📷 Камера</h2>
+
+    <video id="camera" autoplay playsinline></video>
+
+    <button onclick="startCamera()">
+        Камераны ачуу
+    </button>
+
+    <button onclick="stopCamera()">
+        Камераны өчүрүү
+    </button>
+</div>
+
+<div class="card">
+    <h2>⚙️ ESP32-S3 байланыш</h2>
+
+    <input
+        type="text"
+        id="espAddress"
+        placeholder="ESP32 IP дареги"
+    >
+
+    <button onclick="connectESP()">
+        ESP32 текшерүү
+    </button>
+
+    <p id="espStatus">Азырынча туташкан жок</p>
+</div>
+
+<footer>
+    TILATA ROBOT © 2026
+</footer>
+
+<script>
+let lastAnswer = "Салам! Мен Тилекмин.";
+let cameraStream = null;
+
+function sendMessage() {
+    const input = document.getElementById("message");
+    const answer = document.getElementById("answer");
+    const text = input.value.trim();
+    const lang = document.getElementById("language").value;
+
+    if (!text) {
+        answer.textContent = "Сураныч, билдирүү жазыңыз.";
+        return;
+    }
+
+    answer.textContent = "Сиз: " + text;
+
+    let response = "";
+
+    if (lang === "ky-KG") {
+        response = "Саламатсызбы! Мен Тилекмин. Сиздин сурооңуз: " + text;
+    } else {
+        response = "Здравствуйте! Я Тилек. Ваш вопрос: " + text;
+    }
+
+    lastAnswer = response;
+    answer.textContent += "\n\nТилек: " + response;
+
+    input.value = "";
+}
+
+function speakAnswer() {
+    if (!("speechSynthesis" in window)) {
+        alert("Бул браузер үн чыгарууну колдобойт.");
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(lastAnswer);
+    speech.lang = document.getElementById("language").value;
+    speech.rate = 0.9;
+
+    speechSynthesis.speak(speech);
+}
+
+function listen() {
+    const Recognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!Recognition) {
+        alert("Үн таануу бул браузерде иштебейт.");
+        return;
+    }
+
+    const recognition = new Recognition();
+    recognition.lang = document.getElementById("language").value;
+    recognition.interimResults = false;
+
+    recognition.onresult = function(event) {
+        document.getElementById("message").value =
+            event.results[0][0].transcript;
+    };
+
+    recognition.onerror = function() {
+        alert("Микрофон иштеген жок. Уруксатты текшериңиз.");
+    };
+
+    recognition.start();
+}
+
+async function startCamera() {
+    try {
+        cameraStream =
+            await navigator.mediaDevices.getUserMedia({
+                video: { facingMode: "environment" },
+                audio: false
+            });
+
+        document.getElementById("camera").srcObject =
+            cameraStream;
+
+    } catch (error) {
+        alert("Камера ачылган жок. HTTPS жана уруксатты текшериңиз.");
+    }
+}
+
+function stopCamera() {
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+    }
+
+    document.getElementById("camera").srcObject = null;
+}
+
+async function connectESP() {
+    const address =
+        document.getElementById("espAddress").value.trim();
+
+    const status = document.getElementById("espStatus");
+
+    if (!address) {
+        status.textContent = "ESP32 IP дарегин жазыңыз.";
+        return;
+    }
+
+    status.textContent = "Байланыш текшерилип жатат...";
+
+    try {
+        const url = address.startsWith("http")
+            ? address
+            : "http://" + address;
+
+        const response = await fetch(url, {
+            method: "GET"
+        });
+
+        if (response.ok) {
+            status.textContent = "ESP32 жооп берди!";
+        } else {
+            status.textContent = "ESP32 жооп берди, бирок ката бар.";
+        }
+
+    } catch (error) {
+        status.textContent =
+            "Туташкан жок. ESP32 жана телефон бир Wi-Fi тармагындабы?";
+    }
+}
+</script>
+
+</body>
+</html>
