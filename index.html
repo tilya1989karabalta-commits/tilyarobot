@@ -1,0 +1,649 @@
+
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>TILYA iPhone</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #15365b, #06101f 65%);
+    color: white;
+    min-height: 100vh;
+    padding: 18px;
+}
+
+.container {
+    max-width: 500px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 30px;
+    letter-spacing: 3px;
+    color: #50d9ff;
+}
+
+header p {
+    color: #a9c5df;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* IPHONE */
+.iphone-showcase {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.iphone {
+    width: 220px;
+    height: 390px;
+    padding: 7px;
+    border-radius: 38px;
+    background: linear-gradient(135deg, #dce5ef, #555f70, #dce5ef);
+    box-shadow: 0 15px 45px #000b;
+    position: relative;
+}
+
+.iphone-screen {
+    width: 100%;
+    height: 100%;
+    border-radius: 32px;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #123f67, #020916 75%);
+    position: relative;
+    border: 2px solid #111;
+}
+
+.dynamic-island {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 75px;
+    height: 21px;
+    border-radius: 20px;
+    background: black;
+    z-index: 2;
+}
+
+.iphone-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.iphone-logo {
+    width: 75px;
+    height: 75px;
+    border-radius: 23px;
+    display: grid;
+    place-items: center;
+    font-size: 48px;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, #38d9ff, #1454a5);
+    box-shadow: 0 0 35px #31cfff88;
+}
+
+.iphone-content h2 {
+    margin-top: 15px;
+    font-size: 25px;
+    letter-spacing: 5px;
+}
+
+.iphone-content p {
+    color: #6de1ff;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.iphone-greeting {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #c6eaff;
+    padding: 0 15px;
+}
+
+.iphone-bottom {
+    position: absolute;
+    bottom: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 75px;
+    height: 4px;
+    border-radius: 10px;
+    background: white;
+}
+
+.iphone-caption {
+    margin-top: 12px;
+    color: #9dc8e8;
+    font-size: 12px;
+}
+
+/* STATUS */
+.status {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    color: #62e9a6;
+    font-size: 12px;
+    margin: 15px 0;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: #35e99a;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #35e99a;
+}
+
+/* CONTROLS */
+.panel {
+    background: #10233b;
+    border: 1px solid #254b70;
+    border-radius: 18px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.panel h3 {
+    color: #54dfff;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+select, input, textarea {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid #315777;
+    background: #071629;
+    color: white;
+    outline: none;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+button {
+    border: none;
+    border-radius: 11px;
+    padding: 13px;
+    background: linear-gradient(135deg, #16b9e8, #1766c1);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+}
+
+.buttons button {
+    width: 100%;
+}
+
+.voice-button {
+    background: linear-gradient(135deg, #17bd8b, #087a70);
+}
+
+.camera-button {
+    background: linear-gradient(135deg, #9a65f4, #5635a8);
+}
+
+.stop-button {
+    background: linear-gradient(135deg, #d84c65, #8b233d);
+}
+
+/* CHAT */
+.chat {
+    height: 260px;
+    overflow-y: auto;
+    background: #061426;
+    border: 1px solid #254b70;
+    border-radius: 13px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.message {
+    padding: 10px 12px;
+    border-radius: 12px;
+    margin-bottom: 9px;
+    max-width: 90%;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.bot {
+    background: #173c5d;
+    color: #e3f5ff;
+}
+
+.user {
+    background: #126d91;
+    margin-left: auto;
+    color: white;
+}
+
+.send-row {
+    display: flex;
+    gap: 8px;
+}
+
+.send-row input {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+}
+
+.send-row button {
+    width: 85px;
+}
+
+#cameraPreview {
+    display: none;
+    width: 100%;
+    border-radius: 12px;
+    margin-top: 10px;
+    background: black;
+}
+
+.small {
+    color: #9bb6d0;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+footer {
+    text-align: center;
+    color: #7294b2;
+    font-size: 11px;
+    padding: 15px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <h1>TILYA iPhone</h1>
+    <p>SMART ARTIFICIAL INTELLIGENCE ASSISTANT</p>
+</header>
+
+<!-- IPHONE СҮРӨТҮ -->
+<div class="iphone-showcase">
+    <div class="iphone">
+        <div class="iphone-screen">
+            <div class="dynamic-island"></div>
+            <div class="iphone-content">
+                <div class="iphone-logo">T</div>
+                <h2>TILYA</h2>
+                <p>SMART AI ASSISTANT</p>
+                <div class="iphone-greeting" id="phoneGreeting">
+                    Салам! Мен TILYAмын. Сизге жардам берүүгө даярмын.
+                </div>
+            </div>
+            <div class="iphone-bottom"></div>
+        </div>
+    </div>
+    <p class="iphone-caption">TILYA iPhone 17 Pro Max</p>
+</div>
+
+<div class="status">
+    <span class="dot"></span>
+    <span id="statusText">Интерфейс даяр</span>
+</div>
+
+<!-- ТИЛ -->
+<div class="panel">
+    <h3>Тил тандоо / Выбор языка</h3>
+    <select id="language">
+        <option value="ky">Кыргыз тили</option>
+        <option value="ru">Русский язык</option>
+    </select>
+</div>
+
+<!-- AI СЕРВЕР -->
+<div class="panel">
+    <h3>AI сервердин дареги</h3>
+    <input id="serverUrl" type="url"
+        placeholder="https://your-server.com">
+    <button onclick="saveServer()" style="width:100%">
+        Серверди сактоо
+    </button>
+    <p class="small">
+        Бул жерге AI сервериңиздин HTTPS дарегин жазыңыз.
+        Сервер азырынча өзүнчө орнотулушу керек.
+    </p>
+</div>
+
+<!-- ЧАТ -->
+<div class="panel">
+    <h3>TILYA менен сүйлөшүү</h3>
+
+    <div class="chat" id="chat">
+        <div class="message bot">
+            Салам! Мен TILYAмын. Мага суроо бериңиз.
+        </div>
+    </div>
+
+    <div class="send-row">
+        <input id="messageInput"
+            placeholder="Билдирүү жазыңыз..."
+            onkeydown="if(event.key==='Enter') sendMessage()">
+        <button onclick="sendMessage()">Жөнөтүү</button>
+    </div>
+</div>
+
+<!-- МИКРОФОН ЖАНА КАМЕРА -->
+<div class="panel">
+    <h3>Микрофон жана камера</h3>
+    <div class="buttons">
+        <button class="voice-button" onclick="startListening()">
+            🎤 Сүйлөө
+        </button>
+        <button class="stop-button" onclick="stopListening()">
+            ■ Токтотуу
+        </button>
+        <button class="camera-button" onclick="openCamera()">
+            📷 Камера
+        </button>
+        <button onclick="closeCamera()">
+            Камераны жабуу
+        </button>
+    </div>
+    <video id="cameraPreview" autoplay playsinline></video>
+    <p class="small" id="voiceStatus">
+        Микрофон баскычын басып сүйлөңүз.
+    </p>
+</div>
+
+<!-- ESP32 -->
+<div class="panel">
+    <h3>ESP32-S3 байланыш</h3>
+    <input id="espAddress"
+        placeholder="http://192.168.4.1">
+    <button onclick="testESP()" style="width:100%">
+        ESP32 байланышын текшерүү
+    </button>
+    <p class="small" id="espStatus">
+        ESP32-S3 азырынча туташтырыла элек.
+    </p>
+</div>
+
+<footer>
+    TILYA iPhone © 2026
+    <br>Кыргызча жана орусча AI жардамчы
+</footer>
+
+</div>
+
+<script>
+const language = document.getElementById("language");
+const chat = document.getElementById("chat");
+const input = document.getElementById("messageInput");
+const statusText = document.getElementById("statusText");
+const phoneGreeting = document.getElementById("phoneGreeting");
+
+let cameraStream = null;
+let recognition = null;
+
+document.getElementById("serverUrl").value =
+    localStorage.getItem("tilya_server") || "";
+
+document.getElementById("espAddress").value =
+    localStorage.getItem("tilya_esp") || "";
+
+/* СЕРВЕРДИ САКТОО */
+function saveServer() {
+    const url = document.getElementById("serverUrl").value.trim();
+
+    if (url && !url.startsWith("https://")) {
+        alert("HTTPS дарегин колдонуңуз.");
+        return;
+    }
+
+    localStorage.setItem("tilya_server", url);
+    alert("Сервердин дареги сакталды.");
+}
+
+/* ЧАТКА БИЛДИРҮҮ КОШУУ */
+function addMessage(text, type) {
+    const div = document.createElement("div");
+    div.className = "message " + type;
+    div.textContent = text;
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+/* AI МЕНЕН СҮЙЛӨШҮҮ */
+async function sendMessage() {
+    const message = input.value.trim();
+    if (!message) return;
+
+    addMessage(message, "user");
+    input.value = "";
+
+    const server = localStorage.getItem("tilya_server");
+
+    if (!server) {
+        addMessage(
+            language.value === "ky"
+            ? "AI сервердин дареги азырынча коюла элек. Адегенде серверди туташтырыңыз."
+            : "Адрес AI-сервера пока не указан. Сначала подключите сервер.",
+            "bot"
+        );
+        return;
+    }
+
+    statusText.textContent = "AI жооп даярдап жатат...";
+
+    try {
+        const response = await fetch(server + "/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: message,
+                language: language.value
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Сервер катасы: " + response.status);
+        }
+
+        const data = await response.json();
+        const answer = data.reply || data.answer || "Жооп келген жок.";
+
+        addMessage(answer, "bot");
+        phoneGreeting.textContent = answer;
+
+        if (data.audio_url) {
+            const audio = new Audio(data.audio_url);
+            await audio.play();
+        }
+
+        statusText.textContent = "Байланыш бар";
+
+    } catch (error) {
+        addMessage(
+            "Серверге туташуу мүмкүн болгон жок. Сервер иштеп жатканын жана /api/chat дареги бар экенин текшериңиз.",
+            "bot"
+        );
+        statusText.textContent = "Сервер менен байланыш жок";
+    }
+}
+
+/* ҮНДҮ ТЕКСТКЕ АЙЛАНДЫРУУ */
+function startListening() {
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        alert("Бул браузерде үн таануу колдоого алынбайт. Chrome колдонуп көрүңүз.");
+        return;
+    }
+
+    if (recognition) {
+        recognition.stop();
+    }
+
+    recognition = new SpeechRecognition();
+    recognition.lang =
+        language.value === "ky" ? "ky-KG" : "ru-RU";
+
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onstart = () => {
+        document.getElementById("voiceStatus").textContent =
+            "Угуп жатам...";
+        statusText.textContent = "Микрофон иштеп жатат";
+    };
+
+    recognition.onresult = (event) => {
+        const spokenText =
+            event.results[0][0].transcript;
+
+        input.value = spokenText;
+        document.getElementById("voiceStatus").textContent =
+            "Сөз таанылды: " + spokenText;
+
+        sendMessage();
+    };
+
+    recognition.onerror = (event) => {
+        document.getElementById("voiceStatus").textContent =
+            "Үн таануу катасы: " + event.error;
+    };
+
+    recognition.onend = () => {
+        statusText.textContent = "Даяр";
+    };
+
+    recognition.start();
+}
+
+function stopListening() {
+    if (recognition) {
+        recognition.stop();
+    }
+
+    document.getElementById("voiceStatus").textContent =
+        "Микрофон токтотулду.";
+}
+
+/* КАМЕРА */
+async function openCamera() {
+    try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "environment" },
+            audio: false
+        });
+
+        const video = document.getElementById("cameraPreview");
+        video.srcObject = cameraStream;
+        video.style.display = "block";
+
+        statusText.textContent = "Камера иштеп жатат";
+
+    } catch (error) {
+        alert("Камераны ачуу мүмкүн болгон жок. Сайтка камера уруксатын бериңиз.");
+    }
+}
+
+function closeCamera() {
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+    }
+
+    const video = document.getElementById("cameraPreview");
+    video.srcObject = null;
+    video.style.display = "none";
+
+    statusText.textContent = "Камера жабылды";
+}
+
+/* ESP32 ТЕКШЕРҮҮ */
+async function testESP() {
+    const address =
+        document.getElementById("espAddress").value.trim();
+
+    const result = document.getElementById("espStatus");
+
+    if (!address) {
+        result.textContent = "ESP32 дарегин киргизиңиз.";
+        return;
+    }
+
+    localStorage.setItem("tilya_esp", address);
+
+    result.textContent = "Байланыш текшерилип жатат...";
+
+    try {
+        const response = await fetch(address, {
+            method: "GET"
+        });
+
+        if (!response.ok) {
+            throw new Error("Жооп катасы");
+        }
+
+        result.textContent = "ESP32 менен байланыш бар!";
+
+    } catch (error) {
+        result.textContent =
+            "Байланыш жок. ESP32 Wi-Fi, дарек жана сервер жөндөөлөрүн текшериңиз.";
+    }
+}
+
+/* ТИЛ ӨЗГӨРТҮҮ */
+language.addEventListener("change", () => {
+    phoneGreeting.textContent =
+        language.value === "ky"
+        ? "Салам! Мен TILYAмын. Сизге жардам берүүгө даярмын."
+        : "Здравствуйте! Я TILYA. Готова вам помочь.";
+});
+</script>
+
+</body>
+</html>
